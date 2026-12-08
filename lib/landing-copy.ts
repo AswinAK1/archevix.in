@@ -334,6 +334,9 @@ const en = {
     sending: "Sending…",
     sent: "Thanks — your enquiry is with us. We'll reply within one business day.",
     error: "Couldn't send right now. Please try again, or WhatsApp us on +91 94962 40561.",
+    sentTitle: "Enquiry sent",
+    errorTitle: "Couldn't send",
+    dismiss: "Dismiss notification",
     note: "Your details are saved securely and used only to reply to this enquiry. We respond within one business day.",
   },
   contactPage: {
@@ -721,6 +724,9 @@ const ml: typeof en = {
     sending: "അയയ്ക്കുന്നു…",
     sent: "നന്ദി — നിങ്ങളുടെ അന്വേഷണം ഞങ്ങൾക്ക് ലഭിച്ചു. ഒരു പ്രവൃത്തിദിവസത്തിനുള്ളിൽ മറുപടി നൽകും.",
     error: "ഇപ്പോൾ അയയ്ക്കാനായില്ല. വീണ്ടും ശ്രമിക്കുക, അല്ലെങ്കിൽ +91 94962 40561 എന്ന നമ്പറിൽ വാട്സ്ആപ്പ് ചെയ്യുക.",
+    sentTitle: "അന്വേഷണം അയച്ചു",
+    errorTitle: "അയയ്ക്കാനായില്ല",
+    dismiss: "അറിയിപ്പ് അടയ്ക്കുക",
     note: "നിങ്ങളുടെ വിവരങ്ങൾ സുരക്ഷിതമായി സൂക്ഷിക്കുകയും ഈ അന്വേഷണത്തിന് മറുപടി നൽകാൻ മാത്രം ഉപയോഗിക്കുകയും ചെയ്യും. ഒരു പ്രവൃത്തിദിവസത്തിനുള്ളിൽ ഞങ്ങൾ മറുപടി നൽകും.",
   },
   contactPage: {
