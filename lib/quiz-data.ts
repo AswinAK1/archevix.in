@@ -158,10 +158,10 @@ export const quizQuestions: QuizQuestion[] = [
       en: "Which tasks take most of your team's time?",
       ml: "നിങ്ങളുടെ ടീമിന്റെ ഏറ്റവും കൂടുതൽ സമയം എടുക്കുന്ന ജോലികൾ ഏതാണ്?",
     },
-    helper: {
-      en: "Select all that apply.",
-      ml: "ബാധകമായവയെല്ലാം തിരഞ്ഞെടുക്കുക.",
-    },
+    // helper: {
+    //   en: "Select all that apply.",
+    //   ml: "ബാധകമായവയെല്ലാം തിരഞ്ഞെടുക്കുക.",
+    // },
     type: "multi",
     options: [
       {
