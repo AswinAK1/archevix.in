@@ -1,0 +1,174 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Almost Done — Archevix Service Finder</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'archevix-gold': '#D5AE72',
+        'ink-black': '#0A0A0A',
+        'pure-white': '#FFFFFF',
+        'silver-grey': '#8A8A8A',
+        'archevix-navy': '#1D4677',
+        'night-navy': '#0B121E',
+        'terracotta': '#A85F40',
+        'cream': '#EBE4DA',
+        'primary': '#D5AE72',
+        'on-primary': '#0A0A0A',
+        'primary-hover': '#CBA56A',
+        'primary-muted': '#432C00',
+        'surface': '#0A0A0A',
+        'on-surface': '#FFFFFF',
+        'surface-alt': '#0B121E',
+        'on-surface-alt': '#FFFFFF',
+        'surface-card': '#151C28',
+        'on-surface-card': '#FFFFFF',
+        'on-surface-muted': '#8A8A8A',
+        'on-surface-subtle': '#A5ABBC',
+        'outline': '#D5AE72',
+        'outline-subtle': '#2A313E',
+        'surface-cream': '#EBE4DA',
+        'on-surface-cream': '#0A0A0A',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Montserrat"', 'sans-serif'],
+        'headline': ['"Montserrat"', 'sans-serif'],
+        'title': ['"Montserrat"', 'sans-serif'],
+        'body': ['"Montserrat"', 'sans-serif'],
+        'label': ['"Montserrat"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '1.5px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '2.5px', fontWeight: '300' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <header class="border-b border-outline-subtle bg-surface">
+      <div class="w-full h-1 bg-surface-card">
+        <div class="h-1 bg-primary w-full"></div>
+      </div>
+      <div class="max-w-4xl mx-auto px-gutter-lg h-20 flex items-center justify-between">
+        <a href="../main-website-desktop/ArchevixMainWebsiteDesktop.html" class="flex items-center gap-gutter-sm">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCGHc2L1_-wYh3mmBDTeJtWD1aJWBlfkHTW9699eko9S2-_wauDw7x_3rhNTwlq0rIXS7Kp9ZPsMCIwb4ZsyVDchNda5AJiEGTH1lXOeTZPdt37ecdSoNx1BJpbclASlrCWrlNs4wZCc8SPEo0rJc01brPo8laK30q2bUkbZVwGk8NyHF3e6jvLmBiEde0KJ_2SbE-udNJypMHFnSHBVB2MHKAxemQcBorO4xijQqVoMR0x2oExfY2OTcI" alt="Archevix AX Icon" class="h-7 w-auto object-contain">
+          <span class="font-headline text-title-md tracking-widest text-on-surface uppercase">ARCHEVIX</span>
+        </a>
+        <span class="font-label text-label-md uppercase text-primary">Step 6 of 6 Complete</span>
+        <div class="inline-flex items-center rounded-full border border-outline-subtle bg-surface-card p-1">
+          <button type="button" class="rounded-full bg-primary px-3 py-1 font-label text-label-md text-on-primary">EN</button>
+          <button type="button" class="rounded-full px-3 py-1 font-body text-body-sm text-on-surface-muted">മലയാളം</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 flex items-center justify-center px-gutter-lg py-12">
+      <div class="w-full max-w-xl rounded-lg border border-outline-subtle bg-surface-card p-5 sm:p-8 lg:p-10 flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm uppercase text-primary" data-design-text-token="label-sm">YOUR REPORT IS READY</span>
+          <h1 class="font-headline text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+            Almost done! Where should we send your recommendation?
+          </h1>
+        </div>
+
+        <form class="flex flex-col gap-gutter-md">
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md uppercase text-on-surface-subtle" data-design-text-token="label-md">Name</span>
+            <input type="text" placeholder="Arjun Menon" class="w-full rounded border border-outline-subtle bg-surface px-4 py-3 font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-outline focus:ring-1 focus:ring-outline focus:outline-none">
+          </label>
+
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md uppercase text-on-surface-subtle" data-design-text-token="label-md">Phone / WhatsApp</span>
+            <input type="tel" inputmode="numeric" placeholder="+91 98470 12345" class="w-full rounded border border-outline-subtle bg-surface px-4 py-3 font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-outline focus:ring-1 focus:ring-outline focus:outline-none">
+          </label>
+
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md uppercase text-on-surface-subtle" data-design-text-token="label-md">Email (optional)</span>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined absolute left-3.5 text-on-surface-muted text-xl pointer-events-none" aria-hidden="true">mail</span>
+              <input type="email" inputmode="email" placeholder="arjun@keralaspices.in" class="w-full rounded border border-outline-subtle bg-surface pl-11 pr-4 py-3 font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-outline focus:ring-1 focus:ring-outline focus:outline-none">
+            </div>
+          </label>
+
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md uppercase text-on-surface-subtle" data-design-text-token="label-md">Organisation name</span>
+            <input type="text" placeholder="Malabar Spice Mart" class="w-full rounded border border-outline-subtle bg-surface px-4 py-3 font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-outline focus:ring-1 focus:ring-outline focus:outline-none">
+          </label>
+
+          <label data-component-id="checkbox-standard" data-component-type="checkbox" data-component-variant="standard" class="inline-flex items-center gap-gutter-sm pt-2 cursor-pointer">
+            <input type="checkbox" checked class="h-5 w-5 shrink-0 rounded-sm border-outline-subtle bg-surface text-primary focus:ring-outline focus:ring-offset-0">
+            <span class="font-body text-body-sm text-on-surface-subtle" data-design-text-token="body-sm">I agree to receive my personalised solution report via WhatsApp or email from Archevix.</span>
+          </label>
+
+          <div class="flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-gutter-md pt-4 border-t border-outline-subtle">
+            <a href="../quiz-multiselect-desktop/QuizMultiSelectDesktop.html" class="inline-flex items-center justify-center rounded border border-outline bg-transparent px-5 py-3 font-label text-label-lg text-primary hover:bg-primary/10">Back</a>
+            <a href="../quiz-result-desktop/QuizResultDesktop.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="flex-1 inline-flex items-center justify-center gap-2 rounded bg-primary px-6 py-3 font-label text-label-lg text-on-primary hover:bg-primary-hover">
+              <span data-design-text-token="label-lg">Show my recommendation</span>
+              <span class="material-symbols-outlined text-lg" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+        </form>
+      </div>
+    </main>
+
+  </div>
+
+
+</body></html>

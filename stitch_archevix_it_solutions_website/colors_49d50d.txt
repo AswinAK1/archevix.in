@@ -1,0 +1,8 @@
+Archevix Gold: #D5AE72  RGB(213,174,114)
+Ink Black: #0A0A0A  RGB(10,10,10)
+Pure White: #FFFFFF  RGB(255,255,255)
+Silver Grey: #8A8A8A  RGB(138,138,138)
+Archevix Navy: #1D4677  RGB(29,70,119)
+Night Navy: #0B121E  RGB(11,18,30)
+Terracotta: #A85F40  RGB(168,95,64)
+Cream: #EBE4DA  RGB(235,228,218)

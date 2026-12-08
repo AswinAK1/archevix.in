@@ -1,0 +1,408 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Archevix — Crafted in Code (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'archevix-gold': '#D5AE72',
+        'ink-black': '#0A0A0A',
+        'pure-white': '#FFFFFF',
+        'silver-grey': '#8A8A8A',
+        'archevix-navy': '#1D4677',
+        'night-navy': '#0B121E',
+        'terracotta': '#A85F40',
+        'cream': '#EBE4DA',
+        'primary': '#D5AE72',
+        'on-primary': '#0A0A0A',
+        'primary-hover': '#CBA56A',
+        'primary-muted': '#432C00',
+        'surface': '#0A0A0A',
+        'on-surface': '#FFFFFF',
+        'surface-alt': '#0B121E',
+        'on-surface-alt': '#FFFFFF',
+        'surface-card': '#151C28',
+        'on-surface-card': '#FFFFFF',
+        'on-surface-muted': '#8A8A8A',
+        'on-surface-subtle': '#A5ABBC',
+        'outline': '#D5AE72',
+        'outline-subtle': '#2A313E',
+        'surface-cream': '#EBE4DA',
+        'on-surface-cream': '#0A0A0A',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Montserrat"', 'sans-serif'],
+        'headline': ['"Montserrat"', 'sans-serif'],
+        'title': ['"Montserrat"', 'sans-serif'],
+        'body': ['"Montserrat"', 'sans-serif'],
+        'label': ['"Montserrat"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '1.5px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '2.5px', fontWeight: '300' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- 1. Mobile Navbar -->
+    <header class="sticky top-0 z-30 border-b border-outline-subtle bg-surface">
+      <div class="px-5 h-16 flex items-center justify-between gap-gutter-sm">
+        <a href="#home" class="flex items-center gap-2 shrink-0">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCGHc2L1_-wYh3mmBDTeJtWD1aJWBlfkHTW9699eko9S2-_wauDw7x_3rhNTwlq0rIXS7Kp9ZPsMCIwb4ZsyVDchNda5AJiEGTH1lXOeTZPdt37ecdSoNx1BJpbclASlrCWrlNs4wZCc8SPEo0rJc01brPo8laK30q2bUkbZVwGk8NyHF3e6jvLmBiEde0KJ_2SbE-udNJypMHFnSHBVB2MHKAxemQcBorO4xijQqVoMR0x2oExfY2OTcI" alt="Archevix AX Icon" class="h-7 w-auto object-contain">
+          <span class="font-headline text-title-md tracking-widest text-on-surface uppercase" data-design-text-token="title-md">ARCHEVIX</span>
+        </a>
+
+        <div class="flex items-center gap-gutter-sm">
+          <div class="inline-flex items-center rounded-full border border-outline-subtle bg-surface-card p-0.5" role="group" aria-label="Language toggle">
+            <button type="button" class="rounded-full bg-primary px-2.5 py-1 font-label text-label-md text-on-primary">EN</button>
+            <button type="button" class="rounded-full px-2.5 py-1 font-body text-body-sm text-on-surface-muted">മല</button>
+          </div>
+          <button type="button" id="mobile-menu-btn" aria-label="Open navigation menu" class="inline-flex h-10 w-10 items-center justify-center rounded border border-outline-subtle text-on-surface">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Collapsible Mobile Menu -->
+      <nav id="mobile-menu" class="hidden border-t border-outline-subtle bg-surface-alt px-5 py-4 flex flex-col gap-gutter-md" aria-label="Mobile navigation">
+        <a href="#home" class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Home</a>
+        <a href="#services" class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Services</a>
+        <a href="#find-solution" class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Find Your Solution</a>
+        <a href="#how-we-work" class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">How We Work</a>
+        <a href="#about" class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">About</a>
+        <a href="#contact" class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Contact</a>
+        <a href="#contact" class="mt-2 inline-flex items-center justify-center rounded bg-primary px-5 py-3 font-label text-label-lg text-on-primary">
+          <span data-design-text-token="label-lg">Get a Free Consultation</span>
+        </a>
+      </nav>
+    </header>
+
+    <main class="flex-1">
+      <!-- 2. Hero -->
+      <section id="home" class="bg-surface px-5 py-section-sm border-b border-outline-subtle flex flex-col gap-gutter-lg">
+        <span class="font-label text-label-sm uppercase text-primary" data-design-text-token="label-sm">KERALA&#39;S TRUSTED TECHNOLOGY PARTNER</span>
+        <h1 class="font-display text-display-lg-mobile text-on-surface text-balance" data-design-text-token="display-lg-mobile">
+          Technology that works as hard as you do.
+        </h1>
+        <p class="font-body text-body-md text-on-surface-muted text-pretty" data-design-text-token="body-md">
+          Custom websites, e-commerce stores, WhatsApp automation, and tailored business software crafted for growing enterprises across Kerala.
+        </p>
+
+        <div class="flex flex-col gap-gutter-md">
+          <a href="#find-solution" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm rounded bg-primary px-5 py-3.5 font-label text-label-lg text-on-primary">
+            <span data-design-text-token="label-lg">Find the right solution for me</span>
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">arrow_forward</span>
+          </a>
+          <a href="#services" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center rounded border border-outline bg-transparent px-5 py-3.5 font-label text-label-lg text-primary">
+            <span data-design-text-token="label-lg">View services</span>
+          </a>
+        </div>
+
+        <!-- Abstract AX Geometric Graphic -->
+        <div class="rounded-lg border border-outline-subtle bg-surface-alt p-gutter-lg flex items-center justify-center">
+          <svg viewBox="0 0 320 200" class="w-full h-44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Archevix architectural geometric graphic">
+            <line x1="20" y1="180" x2="300" y2="180" stroke="#2A313E" stroke-width="1"></line>
+            <line x1="40" y1="180" x2="155" y2="20" stroke="#D5AE72" stroke-width="1.5"></line>
+            <line x1="135" y1="20" x2="260" y2="180" stroke="#D5AE72" stroke-width="2"></line>
+            <line x1="90" y1="115" x2="165" y2="115" stroke="#D5AE72" stroke-width="1.5"></line>
+            <line x1="190" y1="105" x2="265" y2="30" stroke="#D5AE72" stroke-width="1.5"></line>
+            <line x1="115" y1="180" x2="180" y2="115" stroke="#D5AE72" stroke-width="1.5"></line>
+            <circle cx="155" cy="20" r="3" fill="#D5AE72"></circle>
+            <circle cx="260" cy="180" r="3" fill="#D5AE72"></circle>
+          </svg>
+        </div>
+      </section>
+
+      <!-- 3. Services -->
+      <section id="services" class="bg-surface-alt px-5 py-section-sm border-b border-outline-subtle flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm uppercase text-primary" data-design-text-token="label-sm">WHAT WE BUILD</span>
+          <h2 class="font-headline text-headline-lg-mobile text-on-surface" data-design-text-token="headline-lg-mobile">Practical digital systems built to last.</h2>
+        </div>
+
+        <div class="grid grid-cols-1 gap-gutter-md">
+          <article class="rounded-lg border border-outline-subtle bg-surface-card p-5 flex flex-col gap-gutter-sm">
+            <span class="material-symbols-outlined text-primary text-2xl" aria-hidden="true">language</span>
+            <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Business Website</h3>
+            <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Fast, credible websites designed to turn local visitors into enquiries.</p>
+            <a href="#contact" class="inline-flex items-center gap-1 font-label text-label-lg text-primary pt-1">
+              <span>Learn more</span>
+              <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_forward</span>
+            </a>
+          </article>
+
+          <article class="rounded-lg border border-outline-subtle bg-surface-card p-5 flex flex-col gap-gutter-sm">
+            <span class="material-symbols-outlined text-primary text-2xl" aria-hidden="true">shopping_bag</span>
+            <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">E-commerce Store</h3>
+            <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Sell online with UPI payments, shipping tracking, and simple catalogue control.</p>
+            <a href="#contact" class="inline-flex items-center gap-1 font-label text-label-lg text-primary pt-1">
+              <span>Learn more</span>
+              <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_forward</span>
+            </a>
+          </article>
+
+          <article class="rounded-lg border border-outline-subtle bg-surface-card p-5 flex flex-col gap-gutter-sm">
+            <span class="material-symbols-outlined text-primary text-2xl" aria-hidden="true">bolt</span>
+            <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Business Automation</h3>
+            <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Automate WhatsApp updates, GST billing, and repetitive daily workflows.</p>
+            <a href="#contact" class="inline-flex items-center gap-1 font-label text-label-lg text-primary pt-1">
+              <span>Learn more</span>
+              <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_forward</span>
+            </a>
+          </article>
+
+          <article class="rounded-lg border border-outline-subtle bg-surface-card p-5 flex flex-col gap-gutter-sm">
+            <span class="material-symbols-outlined text-primary text-2xl" aria-hidden="true">developer_board</span>
+            <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Custom Software / ERP / CRM</h3>
+            <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Tailored systems to manage stock, staff attendance, accounts, and customers.</p>
+            <a href="#contact" class="inline-flex items-center gap-1 font-label text-label-lg text-primary pt-1">
+              <span>Learn more</span>
+              <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_forward</span>
+            </a>
+          </article>
+
+          <article class="rounded-lg border border-outline-subtle bg-surface-card p-5 flex flex-col gap-gutter-sm">
+            <span class="material-symbols-outlined text-primary text-2xl" aria-hidden="true">smartphone</span>
+            <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Mobile App</h3>
+            <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Clean Android and iOS apps for customer bookings, loyalty, and field teams.</p>
+            <a href="#contact" class="inline-flex items-center gap-1 font-label text-label-lg text-primary pt-1">
+              <span>Learn more</span>
+              <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_forward</span>
+            </a>
+          </article>
+
+          <article class="rounded-lg border border-outline-subtle bg-surface-card p-5 flex flex-col gap-gutter-sm">
+            <span class="material-symbols-outlined text-primary text-2xl" aria-hidden="true">trending_up</span>
+            <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Website Redesign &amp; SEO</h3>
+            <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Modernise outdated websites for higher Google visibility and mobile speed.</p>
+            <a href="#contact" class="inline-flex items-center gap-1 font-label text-label-lg text-primary pt-1">
+              <span>Learn more</span>
+              <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_forward</span>
+            </a>
+          </article>
+        </div>
+      </section>
+
+      <!-- 4. Find Your Solution -->
+      <section id="find-solution" class="bg-surface px-5 py-section-sm border-b border-outline-subtle">
+        <div class="rounded-lg border border-outline bg-surface-card p-6 flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-primary text-lg" aria-hidden="true">record_voice_over</span>
+            <span class="font-label text-label-sm uppercase text-primary" data-design-text-token="label-sm">ENGLISH &amp; മലയാളം · VOICE</span>
+          </div>
+          <h2 class="font-headline text-headline-lg-mobile text-on-surface" data-design-text-token="headline-lg-mobile">Find your exact solution in 2 minutes.</h2>
+          <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Answer 6 quick questions in English or Malayalam with voice support to get a tailored recommendation.</p>
+          <a href="../quiz-welcome-mobile/QuizWelcomeMobile.html" class="w-full inline-flex items-center justify-center gap-gutter-sm rounded bg-primary px-5 py-3.5 font-label text-label-lg text-on-primary">
+            <span data-design-text-token="label-lg">Start the 2-minute quiz</span>
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- 5. How We Work -->
+      <section id="how-we-work" class="bg-surface-alt px-5 py-section-sm border-b border-outline-subtle flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm uppercase text-primary" data-design-text-token="label-sm">OUR PROCESS</span>
+          <h2 class="font-headline text-headline-lg-mobile text-on-surface" data-design-text-token="headline-lg-mobile">How we work</h2>
+        </div>
+
+        <div class="flex flex-col gap-gutter-lg">
+          <div class="border-l border-outline pl-4 flex flex-col gap-1">
+            <span class="font-label text-label-md uppercase text-primary tabular-nums">STEP 01</span>
+            <h3 class="font-title text-title-md text-on-surface">Discover</h3>
+            <p class="font-body text-body-sm text-on-surface-muted">We listen to how your business operates today and identify where technology saves time.</p>
+          </div>
+          <div class="border-l border-outline-subtle pl-4 flex flex-col gap-1">
+            <span class="font-label text-label-md uppercase text-primary tabular-nums">STEP 02</span>
+            <h3 class="font-title text-title-md text-on-surface">Design</h3>
+            <p class="font-body text-body-sm text-on-surface-muted">We map out clean screens and simple workflows your team can use without training.</p>
+          </div>
+          <div class="border-l border-outline-subtle pl-4 flex flex-col gap-1">
+            <span class="font-label text-label-md uppercase text-primary tabular-nums">STEP 03</span>
+            <h3 class="font-title text-title-md text-on-surface">Build</h3>
+            <p class="font-body text-body-sm text-on-surface-muted">We engineer reliable, fast software with transparent weekly progress updates.</p>
+          </div>
+          <div class="border-l border-outline-subtle pl-4 flex flex-col gap-1">
+            <span class="font-label text-label-md uppercase text-primary tabular-nums">STEP 04</span>
+            <h3 class="font-title text-title-md text-on-surface">Support</h3>
+            <p class="font-body text-body-sm text-on-surface-muted">We stay beside you after launch with responsive local support and improvements.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Why Archevix -->
+      <section id="about" class="bg-surface px-5 py-section-sm border-b border-outline-subtle flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm uppercase text-primary" data-design-text-token="label-sm">WHY ARCHEVIX</span>
+          <h2 class="font-headline text-headline-lg-mobile text-on-surface" data-design-text-token="headline-lg-mobile">Built for Kerala businesses.</h2>
+        </div>
+
+        <div class="flex flex-col gap-gutter-md">
+          <div class="flex items-start gap-gutter-md">
+            <span class="material-symbols-outlined text-primary text-xl shrink-0" aria-hidden="true">translate</span>
+            <div>
+              <h3 class="font-title text-title-md text-on-surface">Bilingual &amp; Local</h3>
+              <p class="font-body text-body-sm text-on-surface-muted">We speak your language and understand Kerala&#39;s retail, clinic, and service workflows.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-gutter-md">
+            <span class="material-symbols-outlined text-primary text-xl shrink-0" aria-hidden="true">verified</span>
+            <div>
+              <h3 class="font-title text-title-md text-on-surface">Clear, Fixed Pricing</h3>
+              <p class="font-body text-body-sm text-on-surface-muted">Honest proposals with zero hidden retainers or technical complexity.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-gutter-md">
+            <span class="material-symbols-outlined text-primary text-xl shrink-0" aria-hidden="true">support_agent</span>
+            <div>
+              <h3 class="font-title text-title-md text-on-surface">Direct WhatsApp Support</h3>
+              <p class="font-body text-body-sm text-on-surface-muted">Reach our engineers directly whenever your team needs help.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-md border-t border-outline-subtle pt-6">
+          <div>
+            <span class="font-headline text-headline-md text-primary tabular-nums">45+</span>
+            <p class="font-body text-body-sm text-on-surface-muted">Kerala businesses</p>
+          </div>
+          <div>
+            <span class="font-headline text-headline-md text-primary tabular-nums">98%</span>
+            <p class="font-body text-body-sm text-on-surface-muted">On-time delivery</p>
+          </div>
+          <div>
+            <span class="font-headline text-headline-md text-primary tabular-nums">14 Days</span>
+            <p class="font-body text-body-sm text-on-surface-muted">Avg. launch</p>
+          </div>
+          <div>
+            <span class="font-headline text-headline-md text-primary tabular-nums">100%</span>
+            <p class="font-body text-body-sm text-on-surface-muted">Custom-coded</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Contact -->
+      <section id="contact" class="bg-surface-alt px-5 py-section-sm border-b border-outline-subtle flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm uppercase text-primary" data-design-text-token="label-sm">GET IN TOUCH</span>
+          <h2 class="font-headline text-headline-lg-mobile text-on-surface" data-design-text-token="headline-lg-mobile">Let&#39;s discuss your project.</h2>
+        </div>
+
+        <form class="rounded-lg border border-outline-subtle bg-surface-card p-5 flex flex-col gap-gutter-md">
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md uppercase text-on-surface-subtle">Name</span>
+            <input type="text" placeholder="Your full name" class="w-full rounded border border-outline-subtle bg-surface px-3.5 py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-outline focus:ring-1 focus:ring-outline focus:outline-none">
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md uppercase text-on-surface-subtle">Phone / WhatsApp</span>
+            <input type="tel" inputmode="numeric" placeholder="+91 98470 00000" class="w-full rounded border border-outline-subtle bg-surface px-3.5 py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-outline focus:ring-1 focus:ring-outline focus:outline-none">
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md uppercase text-on-surface-subtle">Email</span>
+            <input type="email" inputmode="email" placeholder="you@yourbusiness.in" class="w-full rounded border border-outline-subtle bg-surface px-3.5 py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-outline focus:ring-1 focus:ring-outline focus:outline-none">
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md uppercase text-on-surface-subtle">Message</span>
+            <textarea rows="3" placeholder="Tell us about your business..." class="w-full rounded border border-outline-subtle bg-surface px-3.5 py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-outline focus:ring-1 focus:ring-outline focus:outline-none"></textarea>
+          </label>
+          <button type="submit" class="w-full inline-flex items-center justify-center rounded bg-primary px-5 py-3 font-label text-label-lg text-on-primary">
+            <span>Request a Free Consultation</span>
+          </button>
+        </form>
+
+        <div class="flex flex-col gap-gutter-sm pt-2">
+          <p class="font-body text-body-sm text-on-surface-muted">MG Road, Ernakulam, Kochi, Kerala 682016</p>
+          <p class="font-body text-body-sm text-on-surface-muted">hello@archevix.in · +91 98470 12345</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- 8. Footer -->
+    <footer class="bg-surface px-5 py-8 flex flex-col gap-gutter-lg">
+      <div class="flex flex-col gap-2">
+        <div class="flex items-center gap-2">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCGHc2L1_-wYh3mmBDTeJtWD1aJWBlfkHTW9699eko9S2-_wauDw7x_3rhNTwlq0rIXS7Kp9ZPsMCIwb4ZsyVDchNda5AJiEGTH1lXOeTZPdt37ecdSoNx1BJpbclASlrCWrlNs4wZCc8SPEo0rJc01brPo8laK30q2bUkbZVwGk8NyHF3e6jvLmBiEde0KJ_2SbE-udNJypMHFnSHBVB2MHKAxemQcBorO4xijQqVoMR0x2oExfY2OTcI" alt="Archevix AX Icon" class="h-7 w-auto object-contain">
+          <span class="font-headline text-title-md tracking-widest text-on-surface uppercase">ARCHEVIX</span>
+        </div>
+        <span class="font-label text-label-sm uppercase text-on-surface-muted">CRAFTED IN CODE</span>
+      </div>
+      <div class="flex flex-wrap gap-gutter-md">
+        <a href="#services" class="font-body text-body-sm text-on-surface-muted">Services</a>
+        <a href="#find-solution" class="font-body text-body-sm text-on-surface-muted">Find Your Solution</a>
+        <a href="#how-we-work" class="font-body text-body-sm text-on-surface-muted">How We Work</a>
+        <a href="#contact" class="font-body text-body-sm text-on-surface-muted">Contact</a>
+      </div>
+      <p class="font-body text-body-sm text-on-surface-muted border-t border-outline-subtle pt-4">© 2026 Archevix. All rights reserved.</p>
+    </footer>
+
+  </div>
+  <script>
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    if (menuBtn && mobileMenu) {
+      menuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+    }
+  </script>
+
+
+</body></html>

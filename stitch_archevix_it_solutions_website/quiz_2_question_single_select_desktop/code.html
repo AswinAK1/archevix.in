@@ -1,0 +1,309 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Question 2 of 6 — Archevix Service Finder</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'archevix-gold': '#D5AE72',
+        'ink-black': '#0A0A0A',
+        'pure-white': '#FFFFFF',
+        'silver-grey': '#8A8A8A',
+        'archevix-navy': '#1D4677',
+        'night-navy': '#0B121E',
+        'terracotta': '#A85F40',
+        'cream': '#EBE4DA',
+        'primary': '#D5AE72',
+        'on-primary': '#0A0A0A',
+        'primary-hover': '#CBA56A',
+        'primary-muted': '#432C00',
+        'surface': '#0A0A0A',
+        'on-surface': '#FFFFFF',
+        'surface-alt': '#0B121E',
+        'on-surface-alt': '#FFFFFF',
+        'surface-card': '#151C28',
+        'on-surface-card': '#FFFFFF',
+        'on-surface-muted': '#8A8A8A',
+        'on-surface-subtle': '#A5ABBC',
+        'outline': '#D5AE72',
+        'outline-subtle': '#2A313E',
+        'surface-cream': '#EBE4DA',
+        'on-surface-cream': '#0A0A0A',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Montserrat"', 'sans-serif'],
+        'headline': ['"Montserrat"', 'sans-serif'],
+        'title': ['"Montserrat"', 'sans-serif'],
+        'body': ['"Montserrat"', 'sans-serif'],
+        'label': ['"Montserrat"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '1.5px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '2.5px', fontWeight: '300' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    @keyframes wavePulse { 0%, 100% { transform: scaleY(0.45); } 50% { transform: scaleY(1); } }
+    .wave-bar { animation: wavePulse 0.9s ease-in-out infinite; transform-origin: bottom; }
+    .wave-bar:nth-child(2) { animation-delay: 0.15s; }
+    .wave-bar:nth-child(3) { animation-delay: 0.3s; }
+    .wave-bar:nth-child(4) { animation-delay: 0.45s; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Progress & Header -->
+    <header class="border-b border-outline-subtle bg-surface">
+      <!-- Thin Gold Progress Bar -->
+      <div class="w-full h-1 bg-surface-card">
+        <div class="h-1 bg-primary w-2/6"></div>
+      </div>
+
+      <div class="max-w-4xl mx-auto px-gutter-lg h-20 flex items-center justify-between gap-gutter-md">
+        <a href="../main-website-desktop/ArchevixMainWebsiteDesktop.html" class="flex items-center gap-gutter-sm">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCGHc2L1_-wYh3mmBDTeJtWD1aJWBlfkHTW9699eko9S2-_wauDw7x_3rhNTwlq0rIXS7Kp9ZPsMCIwb4ZsyVDchNda5AJiEGTH1lXOeTZPdt37ecdSoNx1BJpbclASlrCWrlNs4wZCc8SPEo0rJc01brPo8laK30q2bUkbZVwGk8NyHF3e6jvLmBiEde0KJ_2SbE-udNJypMHFnSHBVB2MHKAxemQcBorO4xijQqVoMR0x2oExfY2OTcI" alt="Archevix AX Icon" class="h-7 w-auto object-contain">
+          <span class="font-headline text-title-md tracking-widest text-on-surface uppercase">ARCHEVIX</span>
+        </a>
+
+        <span class="font-label text-label-md uppercase text-primary tabular-nums" data-design-text-token="label-md">Question 2 of 6</span>
+
+        <div class="inline-flex items-center rounded-full border border-outline-subtle bg-surface-card p-1" role="group" aria-label="Language toggle">
+          <button type="button" class="rounded-full bg-primary px-3 py-1 font-label text-label-md text-on-primary">EN</button>
+          <button type="button" class="rounded-full px-3 py-1 font-body text-body-sm text-on-surface-muted hover:text-on-surface">മലയാളം</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Question Area -->
+    <main class="flex-1 max-w-4xl w-full mx-auto px-gutter-lg py-10 flex flex-col gap-gutter-xl">
+
+      <!-- Question + Speaker Control Row -->
+      <div class="flex flex-col md:flex-row md:items-start justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-sm max-w-2xl">
+          <h1 class="font-headline text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+            What is your main goal right now?
+          </h1>
+          <p class="font-body text-body-lg text-on-surface-muted" data-design-text-token="body-lg">
+            ഇപ്പോൾ നിങ്ങളുടെ പ്രധാന ലക്ഷ്യം എന്താണ്?
+          </p>
+        </div>
+
+        <!-- Voice Speaker Widget (idle / playing / paused + 1x / 0.75x) -->
+        <div class="shrink-0 flex flex-col items-end gap-gutter-sm rounded-lg border border-outline-subtle bg-surface-card p-4">
+          <div class="flex items-center gap-gutter-md">
+            <button type="button" id="speaker-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Listen / കേൾക്കുക" class="inline-flex h-12 w-12 items-center justify-center rounded-full bg-primary text-on-primary transition-colors duration-state-change hover:bg-primary-hover">
+              <span id="speaker-icon" class="material-symbols-outlined text-2xl" aria-hidden="true">volume_up</span>
+            </button>
+            <div class="flex flex-col">
+              <span id="speaker-label" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Listen / കേൾക്കുക</span>
+              <div class="flex items-center gap-2 mt-1">
+                <!-- Animated Sound Wave Bars (Playing state preview) -->
+                <div id="wave-bars" class="flex items-end gap-0.5 h-3.5" aria-hidden="true">
+                  <span class="wave-bar w-0.5 h-3.5 bg-primary rounded-full"></span>
+                  <span class="wave-bar w-0.5 h-2.5 bg-primary rounded-full"></span>
+                  <span class="wave-bar w-0.5 h-3.5 bg-primary rounded-full"></span>
+                  <span class="wave-bar w-0.5 h-2 bg-primary rounded-full"></span>
+                </div>
+                <span id="speaker-state-text" class="font-body text-body-sm text-primary">Playing</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Speed & State Controls -->
+          <div class="w-full flex items-center justify-between gap-gutter-sm border-t border-outline-subtle pt-2.5">
+            <span class="font-body text-body-sm text-on-surface-muted">Speed:</span>
+            <div class="inline-flex items-center gap-1 rounded-full border border-outline-subtle bg-surface p-0.5">
+              <button type="button" class="speed-btn rounded-full bg-primary px-2.5 py-0.5 font-label text-label-md text-on-primary">1x</button>
+              <button type="button" class="speed-btn rounded-full px-2.5 py-0.5 font-body text-body-sm text-on-surface-muted">0.75x</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Selectable Answer Cards (Single Select) -->
+      <div class="grid grid-cols-1 gap-gutter-md" role="radiogroup" aria-label="Main business goal">
+        <!-- Option 1 -->
+        <button type="button" data-option class="quiz-option w-full text-left flex items-center justify-between gap-gutter-md rounded-lg border border-outline-subtle bg-surface-card p-5 transition-colors duration-state-change hover:border-outline">
+          <div class="flex items-center gap-gutter-md">
+            <span class="material-symbols-outlined text-primary text-2xl shrink-0" aria-hidden="true">person_search</span>
+            <div class="flex flex-col gap-0.5">
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Get more customers online</span>
+              <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">കൂടുതൽ ഉപഭോക്താക്കളെ ഓൺലൈനിൽ നേടുക</span>
+            </div>
+          </div>
+          <span class="option-check material-symbols-outlined text-on-surface-muted text-xl" aria-hidden="true">radio_button_unchecked</span>
+        </button>
+
+        <!-- Option 2 -->
+        <button type="button" data-option class="quiz-option w-full text-left flex items-center justify-between gap-gutter-md rounded-lg border border-outline-subtle bg-surface-card p-5 transition-colors duration-state-change hover:border-outline">
+          <div class="flex items-center gap-gutter-md">
+            <span class="material-symbols-outlined text-primary text-2xl shrink-0" aria-hidden="true">shopping_cart</span>
+            <div class="flex flex-col gap-0.5">
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Sell products online</span>
+              <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">ഉൽപ്പന്നങ്ങൾ ഓൺലൈനിൽ വിൽക്കുക</span>
+            </div>
+          </div>
+          <span class="option-check material-symbols-outlined text-on-surface-muted text-xl" aria-hidden="true">radio_button_unchecked</span>
+        </button>
+
+        <!-- Option 3 (Selected State) -->
+        <button type="button" data-option aria-checked="true" class="quiz-option selected w-full text-left flex items-center justify-between gap-gutter-md rounded-lg border border-outline bg-surface-card p-5 transition-colors duration-state-change">
+          <div class="flex items-center gap-gutter-md">
+            <span class="material-symbols-outlined text-primary text-2xl shrink-0" aria-hidden="true">bolt</span>
+            <div class="flex flex-col gap-0.5">
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Reduce manual work</span>
+              <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">കൈകൊണ്ടുള്ള ജോലി കുറയ്ക്കുക</span>
+            </div>
+          </div>
+          <span class="option-check material-symbols-outlined text-primary text-xl" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+        </button>
+
+        <!-- Option 4 -->
+        <button type="button" data-option class="quiz-option w-full text-left flex items-center justify-between gap-gutter-md rounded-lg border border-outline-subtle bg-surface-card p-5 transition-colors duration-state-change hover:border-outline">
+          <div class="flex items-center gap-gutter-md">
+            <span class="material-symbols-outlined text-primary text-2xl shrink-0" aria-hidden="true">receipt_long</span>
+            <div class="flex flex-col gap-0.5">
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Manage billing, staff and records</span>
+              <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">ബില്ലിംഗ്, സ്റ്റാഫ്, രേഖകൾ നിയന്ത്രിക്കുക</span>
+            </div>
+          </div>
+          <span class="option-check material-symbols-outlined text-on-surface-muted text-xl" aria-hidden="true">radio_button_unchecked</span>
+        </button>
+
+        <!-- Option 5 -->
+        <button type="button" data-option class="quiz-option w-full text-left flex items-center justify-between gap-gutter-md rounded-lg border border-outline-subtle bg-surface-card p-5 transition-colors duration-state-change hover:border-outline">
+          <div class="flex items-center gap-gutter-md">
+            <span class="material-symbols-outlined text-primary text-2xl shrink-0" aria-hidden="true">smartphone</span>
+            <div class="flex flex-col gap-0.5">
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Build my own app</span>
+              <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">സ്വന്തം ആപ്പ് നിർമ്മിക്കുക</span>
+            </div>
+          </div>
+          <span class="option-check material-symbols-outlined text-on-surface-muted text-xl" aria-hidden="true">radio_button_unchecked</span>
+        </button>
+      </div>
+
+      <!-- Footer Navigation -->
+      <div class="flex items-center justify-between pt-4 border-t border-outline-subtle">
+        <a href="../quiz-welcome-desktop/QuizWelcomeDesktop.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm rounded border border-outline bg-transparent px-6 py-3 font-label text-label-lg text-primary hover:bg-primary/10 transition-colors">
+          <span class="material-symbols-outlined text-lg" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-lg">Back</span>
+        </a>
+
+        <a href="../quiz-multiselect-desktop/QuizMultiSelectDesktop.html" id="next-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm rounded bg-primary px-8 py-3 font-label text-label-lg text-on-primary hover:bg-primary-hover transition-colors">
+          <span data-design-text-token="label-lg">Next</span>
+          <span class="material-symbols-outlined text-lg" aria-hidden="true">arrow_forward</span>
+        </a>
+      </div>
+
+    </main>
+  </div>
+  <script>
+    const options = document.querySelectorAll('.quiz-option');
+    options.forEach((opt) => {
+      opt.addEventListener('click', () => {
+        options.forEach((o) => {
+          o.classList.remove('border-outline', 'selected');
+          o.classList.add('border-outline-subtle');
+          const icon = o.querySelector('.option-check');
+          icon.textContent = 'radio_button_unchecked';
+          icon.classList.remove('text-primary');
+          icon.classList.add('text-on-surface-muted');
+          icon.style.fontVariationSettings = '';
+        });
+        opt.classList.remove('border-outline-subtle');
+        opt.classList.add('border-outline', 'selected');
+        const icon = opt.querySelector('.option-check');
+        icon.textContent = 'check_circle';
+        icon.classList.remove('text-on-surface-muted');
+        icon.classList.add('text-primary');
+        icon.style.fontVariationSettings = "'FILL' 1";
+      });
+    });
+
+    let playState = 'playing';
+    const speakerBtn = document.getElementById('speaker-btn');
+    const speakerIcon = document.getElementById('speaker-icon');
+    const speakerStateText = document.getElementById('speaker-state-text');
+    const waveBars = document.getElementById('wave-bars');
+    if (speakerBtn) {
+      speakerBtn.addEventListener('click', () => {
+        if (playState === 'playing') {
+          playState = 'paused';
+          speakerIcon.textContent = 'play_arrow';
+          speakerStateText.textContent = 'Paused';
+          waveBars.classList.add('opacity-30');
+        } else if (playState === 'paused') {
+          playState = 'idle';
+          speakerIcon.textContent = 'volume_up';
+          speakerStateText.textContent = 'Tap to listen';
+          waveBars.classList.add('hidden');
+        } else {
+          playState = 'playing';
+          speakerIcon.textContent = 'pause';
+          speakerStateText.textContent = 'Playing';
+          waveBars.classList.remove('hidden', 'opacity-30');
+        }
+      });
+    }
+  </script>
+
+
+</body></html>
