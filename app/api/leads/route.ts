@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getDb } from "@/lib/mongodb";
+import { sendLeadEmail } from "@/lib/email";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -104,12 +105,25 @@ export async function POST(request: Request) {
     },
   };
 
+  let insertedId: string | null = null;
+  let dbOk = false;
   try {
     const db = await getDb();
     const result = await db.collection("leads").insertOne(lead);
-    return NextResponse.json({ ok: true, id: result.insertedId.toString() }, { status: 201 });
+    dbOk = true;
+    insertedId = result.insertedId.toString();
   } catch (error) {
     console.error("Could not save lead to MongoDB", error);
+  }
+
+  const emailResult = await sendLeadEmail(lead);
+
+  if (!dbOk && !emailResult.ok) {
     return NextResponse.json({ ok: false, error: "save-failed" }, { status: 500 });
   }
+
+  return NextResponse.json(
+    { ok: true, id: insertedId ?? undefined, emailSent: emailResult.ok },
+    { status: 201 },
+  );
 }
