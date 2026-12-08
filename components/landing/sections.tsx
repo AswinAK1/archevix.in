@@ -1,8 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
+import { AmbientBackdrop } from "@/components/ambient-backdrop";
 import { AnimatedBackdrop } from "@/components/animated-backdrop";
 import { Icon } from "@/components/icon";
 import { Reveal } from "@/components/reveal";
@@ -65,17 +65,9 @@ export function Hero() {
   return (
     <section id="home" className="relative isolate overflow-hidden border-b border-outline-subtle">
       <div className="absolute inset-0 -z-10">
-        <Image
-          src="/images/hero-bg.jpg"
-          alt=""
-          fill
-          priority
-          sizes="100vw"
-          className="animate-drift object-cover object-center opacity-90"
-        />
+        <AmbientBackdrop src="/videos/main-background.gif" priority />
         <div className="absolute inset-0 bg-gradient-to-b from-surface/55 via-surface/50 to-surface" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_35%,rgba(10,10,10,0.15),rgba(10,10,10,0.8))]" />
-        <AnimatedBackdrop className="opacity-70" />
       </div>
 
       <Container className="relative flex flex-col items-center py-20 text-center sm:py-24 lg:py-28">
@@ -166,16 +158,8 @@ export function PageHero({
   return (
     <section className="relative isolate overflow-hidden border-b border-outline-subtle">
       <div className="absolute inset-0 -z-10">
-        <Image
-          src="/images/mesh-bg.jpg"
-          alt=""
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-center opacity-90"
-        />
+        <AmbientBackdrop src="/videos/card-background.gif" priority className="opacity-90" />
         <div className="absolute inset-0 bg-gradient-to-b from-surface/80 via-surface/65 to-surface" />
-        <AnimatedBackdrop className="opacity-70" />
       </div>
 
       <Container className="py-16 lg:py-24">
@@ -405,14 +389,7 @@ export function QuizBanner() {
       <Container>
         <Reveal>
           <div className="relative grid grid-cols-1 items-center gap-6 overflow-hidden rounded-lg border border-outline bg-surface-card p-6 sm:p-10 lg:grid-cols-12 lg:gap-8 lg:p-12">
-            <Image
-              src="/images/mesh-bg.jpg"
-              alt=""
-              fill
-              sizes="1200px"
-              className="pointer-events-none object-cover opacity-25"
-            />
-            <AnimatedBackdrop className="opacity-60" />
+            <AmbientBackdrop src="/videos/card-background.gif" className="opacity-45" />
             <div className="relative flex flex-col gap-3 lg:col-span-8">
               <div className="flex items-center gap-2">
                 <Icon name="mic" className="h-5 w-5 text-primary" />
@@ -745,15 +722,8 @@ export function CtaBand({
 
   return (
     <section className="relative isolate overflow-hidden border-b border-outline-subtle bg-surface-alt">
-      <Image
-        src="/images/mesh-bg.jpg"
-        alt=""
-        fill
-        sizes="100vw"
-        className="object-cover object-center opacity-40"
-      />
+      <AmbientBackdrop src="/videos/card-background.gif" className="opacity-45" />
       <div className="absolute inset-0 bg-gradient-to-r from-surface via-surface/85 to-surface/30" />
-      <AnimatedBackdrop className="opacity-60" />
 
       <Container className="relative py-16 lg:py-20">
         <Reveal className="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
