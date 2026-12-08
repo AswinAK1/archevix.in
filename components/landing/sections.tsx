@@ -6,6 +6,7 @@ import { AmbientBackdrop } from "@/components/ambient-backdrop";
 import { AnimatedBackdrop } from "@/components/animated-backdrop";
 import { Icon } from "@/components/icon";
 import { Reveal } from "@/components/reveal";
+import { Toast, type ToastMessage } from "@/components/toast";
 import { useLanguage } from "@/lib/i18n";
 import { landingCopy } from "@/lib/landing-copy";
 import { services as serviceCatalogue } from "@/lib/quiz-data";
@@ -750,12 +751,14 @@ export function ContactPanel() {
   const copy = landingCopy[lang].contact;
   const [form, setForm] = useState({ name: "", phone: "", email: "", message: "" });
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [toast, setToast] = useState<ToastMessage | null>(null);
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (status === "sending") return;
 
     setStatus("sending");
+    setToast(null);
     try {
       const response = await fetch("/api/leads", {
         method: "POST",
@@ -772,8 +775,10 @@ export function ContactPanel() {
 
       setForm({ name: "", phone: "", email: "", message: "" });
       setStatus("sent");
+      setToast({ variant: "success", title: copy.sentTitle, message: copy.sent });
     } catch {
       setStatus("error");
+      setToast({ variant: "error", title: copy.errorTitle, message: copy.error });
     }
   }
 
@@ -785,7 +790,8 @@ export function ContactPanel() {
   }
 
   return (
-    <section id="contact" className="relative isolate overflow-hidden border-b border-outline-subtle bg-surface-alt py-section-sm lg:py-section-lg">
+    <>
+      <section id="contact" className="relative isolate overflow-hidden border-b border-outline-subtle bg-surface-alt py-section-sm lg:py-section-lg">
       <AnimatedBackdrop className="opacity-50" />
       <Container className="relative grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
         <div className="flex flex-col gap-6 lg:col-span-5">
@@ -918,21 +924,13 @@ export function ContactPanel() {
             >
               {status === "sending" ? copy.sending : copy.submit}
             </button>
-            {status === "sent" ? (
-              <p role="status" className="max-w-prose font-body text-body-sm text-primary">
-                {copy.sent}
-              </p>
-            ) : status === "error" ? (
-              <p role="alert" className="max-w-prose font-body text-body-sm text-error">
-                {copy.error}
-              </p>
-            ) : (
-              <p className="max-w-prose font-body text-body-sm text-on-surface-muted">{copy.note}</p>
-            )}
+            <p className="max-w-prose font-body text-body-sm text-on-surface-muted">{copy.note}</p>
           </div>
         </form>
       </Container>
-    </section>
+      </section>
+      <Toast toast={toast} onClose={() => setToast(null)} dismissLabel={copy.dismiss} />
+    </>
   );
 }
 
