@@ -1,6 +1,10 @@
-import { NextResponse } from "next/server";
+import { after, NextResponse } from "next/server";
 import { getDb } from "@/lib/mongodb";
-import { sendLeadEmail } from "@/lib/email";
+import {
+  isEmailConfigured,
+  sendLeadAutoReply,
+  sendLeadNotification,
+} from "@/lib/email";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -116,14 +120,41 @@ export async function POST(request: Request) {
     console.error("Could not save lead to MongoDB", error);
   }
 
-  const emailResult = await sendLeadEmail(lead);
+  const emailConfigured = isEmailConfigured();
 
-  if (!dbOk && !emailResult.ok) {
-    return NextResponse.json({ ok: false, error: "save-failed" }, { status: 500 });
+  // If the database save failed, wait for the notification so we only report
+  // success when the lead actually reached the team.
+  if (!dbOk) {
+    const notification = await sendLeadNotification(lead);
+    if (!notification.ok) {
+      return NextResponse.json({ ok: false, error: "save-failed" }, { status: 500 });
+    }
+
+    if (lead.email) {
+      after(async () => {
+        await sendLeadAutoReply(lead);
+      });
+    }
+
+    return NextResponse.json(
+      { ok: true, id: insertedId ?? undefined, emailQueued: Boolean(lead.email) },
+      { status: 201 },
+    );
+  }
+
+  // Database saved: send both emails after the response so the form feels
+  // instant instead of waiting for SMTP round-trips.
+  if (emailConfigured) {
+    after(async () => {
+      await sendLeadNotification(lead);
+      if (lead.email) {
+        await sendLeadAutoReply(lead);
+      }
+    });
   }
 
   return NextResponse.json(
-    { ok: true, id: insertedId ?? undefined, emailSent: emailResult.ok },
+    { ok: true, id: insertedId ?? undefined, emailQueued: emailConfigured },
     { status: 201 },
   );
 }
