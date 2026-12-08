@@ -69,6 +69,134 @@ details[open] .faq-plus {
   will-change: opacity, transform;
 }
 
+/* Animated GIF backdrops: drift, aurora, shimmer sweep and gold motes. */
+.ambient-drift {
+  animation: ambient-drift 34s ease-in-out infinite;
+  transform: translateZ(0);
+}
+
+@keyframes ambient-drift {
+  0% {
+    transform: scale(1.06) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.1) translate3d(-1.2%, -1%, 0);
+  }
+  100% {
+    transform: scale(1.14) translate3d(1%, 0.8%, 0);
+  }
+}
+
+.ambient-aurora {
+  background:
+    radial-gradient(ellipse 60% 45% at 18% 12%, rgba(213, 174, 114, 0.2), transparent 65%),
+    radial-gradient(ellipse 55% 55% at 86% 88%, rgba(29, 70, 119, 0.35), transparent 70%);
+  mix-blend-mode: screen;
+  animation: ambient-aurora 26s ease-in-out infinite alternate;
+}
+
+@keyframes ambient-aurora {
+  0% {
+    opacity: 0.45;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: translate3d(1.5%, -1%, 0) scale(1.08);
+  }
+  100% {
+    opacity: 0.55;
+    transform: translate3d(-1%, 1%, 0) scale(1.03);
+  }
+}
+
+.ambient-glow {
+  width: 62vmax;
+  height: 62vmax;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    rgba(213, 174, 114, 0.18),
+    rgba(213, 174, 114, 0.06) 42%,
+    transparent 70%
+  );
+  mix-blend-mode: screen;
+  transition: opacity 700ms ease;
+  pointer-events: none;
+}
+
+.ambient-sweep::before {
+  content: "";
+  position: absolute;
+  inset: -60%;
+  background: linear-gradient(
+    115deg,
+    transparent 42%,
+    rgba(232, 205, 150, 0.12) 50%,
+    transparent 58%
+  );
+  animation: ambient-sweep 19s linear infinite;
+}
+
+@keyframes ambient-sweep {
+  0% {
+    transform: translate3d(-55%, 0, 0);
+  }
+  100% {
+    transform: translate3d(55%, 0, 0);
+  }
+}
+
+.ambient-motes span {
+  position: absolute;
+  display: block;
+  border-radius: 9999px;
+  background: rgba(232, 205, 150, 0.8);
+  box-shadow: 0 0 10px rgba(213, 174, 114, 0.55);
+  opacity: 0;
+  animation-name: ambient-mote;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+@keyframes ambient-mote {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.6);
+  }
+  22% {
+    opacity: 0.7;
+  }
+  76% {
+    opacity: 0.35;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(16px, -150px, 0) scale(1);
+  }
+}
+
+@media (max-width: 640px) {
+  .ambient-drift {
+    animation-duration: 42s;
+  }
+
+  .ambient-glow {
+    width: 52vmax;
+    height: 52vmax;
+  }
+
+  .ambient-motes span:nth-child(n + 5) {
+    display: none;
+  }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .ambient-glow {
+    display: none;
+  }
+}
+
 /* Animated section backdrop: drifting gold grid. */
 .bg-grid {
   background-image:
