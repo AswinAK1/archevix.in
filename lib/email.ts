@@ -30,6 +30,10 @@ function escapeHtml(value: string) {
     .replace(/"/g, "&quot;");
 }
 
+export function isEmailConfigured() {
+  return Boolean(env("SMTP_USER") && env("SMTP_PASS"));
+}
+
 function getTransporter() {
   const user = env("SMTP_USER");
   const pass = env("SMTP_PASS");
@@ -61,11 +65,10 @@ const COMPANY = {
 const FONT_BODY = "'Helvetica Neue',Helvetica,Arial,'Segoe UI',sans-serif";
 const FONT_SERIF = "Georgia,'Times New Roman',serif";
 
-const THEME = {
-  page: "#07090d",
-  panel: "#0d1117",
+const CARD_THEME = {
+  panel: "#0a0a0a",
   card: "#111722",
-  footer: "#0a0e14",
+  footer: "#080b10",
   border: "#242c3a",
   divider: "#202736",
   gold: "#d5ae72",
@@ -76,7 +79,25 @@ const THEME = {
   subtle: "#7b8392",
 };
 
+const PAGE_THEMES = {
+  light: {
+    page: "#ffffff",
+    border: "#1b2028",
+    tagline: "#6b7280",
+    scheme: "light",
+    metaScheme: "light only",
+  },
+  dark: {
+    page: "#07090d",
+    border: "#242c3a",
+    tagline: "#5f6675",
+    scheme: "dark",
+    metaScheme: "dark only",
+  },
+} as const;
+
 type ShellOptions = {
+  page?: "light" | "dark";
   eyebrow?: string;
   title: string;
   intro: string;
@@ -87,6 +108,7 @@ type ShellOptions = {
 };
 
 function renderShell({
+  page = "dark",
   eyebrow,
   title,
   intro,
@@ -95,18 +117,19 @@ function renderShell({
   preheader,
   cta,
 }: ShellOptions) {
+  const pageTheme = PAGE_THEMES[page];
   const rowHtml = rows
     .map(([label, value], index) => {
       const divider =
         index < rows.length - 1
-          ? `border-bottom:1px solid ${THEME.divider};`
+          ? `border-bottom:1px solid ${CARD_THEME.divider};`
           : "";
       return `
         <tr>
-          <td class="em-label" style="padding:14px 20px 14px 0;vertical-align:top;width:128px;${divider}font-family:${FONT_BODY};font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:${THEME.gold};font-weight:700;line-height:1.7;">
+          <td class="em-label" style="padding:14px 20px 14px 0;vertical-align:top;width:128px;${divider}font-family:${FONT_BODY};font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:${CARD_THEME.gold};font-weight:700;line-height:1.7;">
             ${escapeHtml(label)}
           </td>
-          <td class="em-value" style="padding:14px 0;vertical-align:top;${divider}font-family:${FONT_BODY};font-size:14px;line-height:1.7;color:${THEME.text};word-break:break-word;">
+          <td class="em-value" style="padding:14px 0;vertical-align:top;${divider}font-family:${FONT_BODY};font-size:14px;line-height:1.7;color:${CARD_THEME.text};word-break:break-word;">
             ${escapeHtml(value).replace(/\n/g, "<br/>")}
           </td>
         </tr>`;
@@ -116,13 +139,13 @@ function renderShell({
   const introHtml = escapeHtml(intro).replace(/\n/g, "<br/>");
 
   return `<!DOCTYPE html>
-<html lang="en" style="color-scheme:dark;">
+<html lang="en" style="color-scheme:${pageTheme.scheme};">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <meta name="x-apple-disable-message-reformatting" />
-  <meta name="color-scheme" content="dark only" />
-  <meta name="supported-color-schemes" content="dark only" />
+  <meta name="color-scheme" content="${pageTheme.metaScheme}" />
+  <meta name="supported-color-schemes" content="${pageTheme.metaScheme}" />
   <title>${escapeHtml(title)}</title>
   <style>
     @media (max-width: 620px) {
@@ -137,37 +160,37 @@ function renderShell({
     }
   </style>
 </head>
-<body bgcolor="${THEME.page}" style="margin:0;padding:0;background:${THEME.page};">
-  <div style="display:none;font-size:1px;color:${THEME.page};line-height:1px;max-height:0;max-width:0;opacity:0;overflow:hidden;">
+<body bgcolor="${pageTheme.page}" style="margin:0;padding:0;background:${pageTheme.page};">
+  <div style="display:none;font-size:1px;color:${pageTheme.page};line-height:1px;max-height:0;max-width:0;opacity:0;overflow:hidden;">
     ${escapeHtml(preheader || intro)}
   </div>
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="${THEME.page}" style="background:${THEME.page};padding:40px 16px;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="${pageTheme.page}" style="background:${pageTheme.page};padding:40px 16px;">
     <tr>
       <td align="center">
-        <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:${THEME.panel};border:1px solid ${THEME.border};border-radius:14px;overflow:hidden;">
+        <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:${CARD_THEME.panel};border:1px solid ${pageTheme.border};border-radius:14px;overflow:hidden;">
           <tr>
-            <td height="4" style="height:4px;line-height:4px;font-size:0;background:${THEME.gold};">&nbsp;</td>
+            <td height="4" style="height:4px;line-height:4px;font-size:0;background:${CARD_THEME.gold};">&nbsp;</td>
           </tr>
           <tr>
-            <td class="em-pad" style="padding:26px 40px;border-bottom:1px solid ${THEME.border};">
+            <td class="em-pad" style="padding:26px 40px;border-bottom:1px solid ${CARD_THEME.border};">
               <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
                 <tr>
                   <td width="58" style="width:58px;vertical-align:middle;">
                     <table role="presentation" cellpadding="0" cellspacing="0">
                       <tr>
-                        <td width="44" height="44" align="center" valign="middle" bgcolor="${THEME.gold}" style="width:44px;height:44px;background:${THEME.gold};border-radius:11px;font-family:${FONT_SERIF};font-size:24px;font-weight:700;color:#0a0a0a;line-height:44px;text-align:center;">A</td>
+                        <td width="44" height="44" align="center" valign="middle" bgcolor="${CARD_THEME.gold}" style="width:44px;height:44px;background:${CARD_THEME.gold};border-radius:11px;font-family:${FONT_SERIF};font-size:24px;font-weight:700;color:#0a0a0a;line-height:44px;text-align:center;">A</td>
                       </tr>
                     </table>
                   </td>
                   <td style="vertical-align:middle;padding-left:12px;">
-                    <div style="font-family:${FONT_SERIF};font-size:20px;letter-spacing:0.24em;color:${THEME.heading};font-weight:700;line-height:1.2;">
+                    <div style="font-family:${FONT_SERIF};font-size:20px;letter-spacing:0.24em;color:${CARD_THEME.heading};font-weight:700;line-height:1.2;">
                       ARCHEVIX
                     </div>
-                    <div style="margin-top:5px;font-family:${FONT_BODY};font-size:9px;letter-spacing:0.2em;text-transform:uppercase;color:${THEME.subtle};line-height:1.4;">
-                      IT Solutions
+                    <div style="margin-top:5px;font-family:${FONT_BODY};font-size:9px;letter-spacing:0.2em;text-transform:uppercase;color:${CARD_THEME.subtle};line-height:1.4;">
+                      Crafted in Code
                     </div>
                   </td>
-                  <td align="right" class="em-hide" style="vertical-align:middle;font-family:${FONT_BODY};font-size:9px;letter-spacing:0.18em;text-transform:uppercase;color:${THEME.subtle};line-height:1.7;">
+                  <td align="right" class="em-hide" style="vertical-align:middle;font-family:${FONT_BODY};font-size:9px;letter-spacing:0.18em;text-transform:uppercase;color:${CARD_THEME.subtle};line-height:1.7;">
                     Kozhikode<br />Kerala, India
                   </td>
                 </tr>
@@ -178,22 +201,22 @@ function renderShell({
             <td class="em-pad" style="padding:38px 40px 4px;">
               ${
                 eyebrow
-                  ? `<div style="margin-bottom:12px;font-family:${FONT_BODY};font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:${THEME.gold};font-weight:700;line-height:1.5;">${escapeHtml(eyebrow)}</div>`
+                  ? `<div style="margin-bottom:12px;font-family:${FONT_BODY};font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:${CARD_THEME.gold};font-weight:700;line-height:1.5;">${escapeHtml(eyebrow)}</div>`
                   : ""
               }
-              <h1 class="em-title" style="margin:0 0 16px;font-family:${FONT_SERIF};font-size:30px;line-height:1.28;color:${THEME.heading};font-weight:600;">
+              <h1 class="em-title" style="margin:0 0 16px;font-family:${FONT_SERIF};font-size:30px;line-height:1.28;color:${CARD_THEME.heading};font-weight:600;">
                 ${escapeHtml(title)}
               </h1>
-              <p style="margin:0;font-family:${FONT_BODY};font-size:15px;line-height:1.8;color:${THEME.muted};">
+              <p style="margin:0;font-family:${FONT_BODY};font-size:15px;line-height:1.8;color:${CARD_THEME.muted};">
                 ${introHtml}
               </p>
             </td>
           </tr>
           <tr>
             <td class="em-pad" style="padding:28px 40px 8px;">
-              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="${THEME.card}" style="background:${THEME.card};border:1px solid ${THEME.border};border-radius:12px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="${CARD_THEME.card}" style="background:${CARD_THEME.card};border:1px solid ${CARD_THEME.border};border-radius:12px;">
                 <tr>
-                  <td style="padding:18px 22px 2px;font-family:${FONT_BODY};font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:${THEME.subtle};font-weight:700;line-height:1.5;">
+                  <td style="padding:18px 22px 2px;font-family:${FONT_BODY};font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:${CARD_THEME.subtle};font-weight:700;line-height:1.5;">
                     Enquiry details
                   </td>
                 </tr>
@@ -209,7 +232,7 @@ function renderShell({
           </tr>
           ${
             note
-              ? `<tr><td class="em-pad" style="padding:16px 40px 0;font-family:${FONT_BODY};font-size:12px;line-height:1.7;color:${THEME.subtle};font-style:italic;">${escapeHtml(note)}</td></tr>`
+              ? `<tr><td class="em-pad" style="padding:16px 40px 0;font-family:${FONT_BODY};font-size:12px;line-height:1.7;color:${CARD_THEME.subtle};font-style:italic;">${escapeHtml(note)}</td></tr>`
               : ""
           }
           ${
@@ -217,7 +240,7 @@ function renderShell({
               ? `<tr><td class="em-pad" style="padding:28px 40px 34px;">
                    <table role="presentation" cellpadding="0" cellspacing="0" class="em-btn">
                      <tr>
-                       <td bgcolor="${THEME.gold}" style="border-radius:8px;">
+                       <td bgcolor="${CARD_THEME.gold}" style="border-radius:8px;">
                          <a href="${escapeHtml(cta.href)}" style="display:inline-block;padding:14px 28px;font-family:${FONT_BODY};font-size:13px;font-weight:700;letter-spacing:0.03em;color:#0a0a0a;text-decoration:none;border-radius:8px;">${escapeHtml(cta.label)} &rarr;</a>
                        </td>
                      </tr>
@@ -226,28 +249,31 @@ function renderShell({
               : `<tr><td style="padding:0 0 20px;font-size:0;line-height:0;">&nbsp;</td></tr>`
           }
           <tr>
-            <td class="em-pad" style="padding:26px 40px 30px;background:${THEME.footer};border-top:1px solid ${THEME.border};">
+            <td class="em-pad" style="padding:26px 40px 30px;background:${CARD_THEME.footer};border-top:1px solid ${CARD_THEME.border};">
               <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
                 <tr class="em-foot-row">
-                  <td style="vertical-align:top;font-family:${FONT_BODY};font-size:12px;line-height:1.8;color:${THEME.subtle};">
-                    <div style="font-family:${FONT_SERIF};font-size:14px;letter-spacing:0.18em;color:${THEME.goldSoft};font-weight:700;">ARCHEVIX</div>
+                  <td style="vertical-align:top;font-family:${FONT_BODY};font-size:12px;line-height:1.8;color:${CARD_THEME.subtle};">
+                    <div style="font-family:${FONT_SERIF};font-size:14px;letter-spacing:0.18em;color:${CARD_THEME.goldSoft};font-weight:700;">ARCHEVIX</div>
                     <div style="margin-top:6px;">
                       ${escapeHtml(COMPANY.office)}
                     </div>
                   </td>
-                  <td class="em-foot" align="right" style="vertical-align:top;font-family:${FONT_BODY};font-size:12px;line-height:1.9;color:${THEME.subtle};">
-                    <a href="tel:${COMPANY.phone.replace(/\s/g, "")}" style="color:${THEME.goldSoft};text-decoration:none;">${escapeHtml(COMPANY.phone)}</a><br />
-                    <a href="mailto:${COMPANY.email}" style="color:${THEME.goldSoft};text-decoration:none;">${escapeHtml(COMPANY.email)}</a><br />
-                    <a href="${COMPANY.instagram}" style="color:${THEME.goldSoft};text-decoration:none;">@archevix.in</a>
+                  <td class="em-foot" align="right" style="vertical-align:top;font-family:${FONT_BODY};font-size:12px;line-height:1.9;color:${CARD_THEME.subtle};">
+                    <a href="tel:${COMPANY.phone.replace(/\s/g, "")}" style="color:${CARD_THEME.goldSoft};text-decoration:none;">${escapeHtml(COMPANY.phone)}</a><br />
+                    <a href="mailto:${COMPANY.email}" style="color:${CARD_THEME.goldSoft};text-decoration:none;">${escapeHtml(COMPANY.email)}</a><br />
+                    <a href="${COMPANY.instagram}" style="color:${CARD_THEME.goldSoft};text-decoration:none;">@archevix.in</a>
                   </td>
                 </tr>
               </table>
-              <div style="margin-top:20px;padding-top:14px;border-top:1px solid ${THEME.divider};font-family:${FONT_BODY};font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:#5f6675;">
+              <div style="margin-top:20px;padding-top:14px;border-top:1px solid ${CARD_THEME.divider};font-family:${FONT_BODY};font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:#5f6675;">
                 Crafted in Code &middot; Kerala
               </div>
             </td>
           </tr>
         </table>
+        <div style="margin-top:18px;font-family:${FONT_BODY};font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:${pageTheme.tagline};">
+          Crafted in Code &middot; Kerala
+        </div>
       </td>
     </tr>
   </table>
@@ -271,20 +297,34 @@ function recommendationSummary(lead: LeadEmailPayload) {
   return parts.join(" · ");
 }
 
-export async function sendLeadEmail(
-  lead: LeadEmailPayload,
-): Promise<{ ok: boolean; id?: string; error?: string }> {
+export type EmailResult = { ok: boolean; id?: string; error?: string };
+
+function getMailContext() {
   const transporter = getTransporter();
-  if (!transporter) {
-    console.warn("Lead email skipped: SMTP_USER/SMTP_PASS not configured");
-    return { ok: false, error: "email-not-configured" };
-  }
+  if (!transporter) return null;
 
   const fromName = env("SMTP_FROM_NAME") || COMPANY.name;
   const fromAddress = env("MAIL_FROM") || env("SMTP_USER");
   const toAddress = env("MAIL_TO") || COMPANY.email;
   const from = `${fromName} <${fromAddress}>`;
 
+  return { transporter, from, toAddress };
+}
+
+/**
+ * Sends the internal "new enquiry" notification to Archevix.
+ * Destination: MAIL_TO, falling back to business.archevix@gmail.com.
+ */
+export async function sendLeadNotification(
+  lead: LeadEmailPayload,
+): Promise<EmailResult> {
+  const context = getMailContext();
+  if (!context) {
+    console.warn("Lead notification skipped: SMTP_USER/SMTP_PASS not configured");
+    return { ok: false, error: "email-not-configured" };
+  }
+
+  const { transporter, from, toAddress } = context;
   const submittedAt = (lead.createdAt ?? new Date()).toISOString();
   const sourceLabel = lead.source === "quiz" ? "Solution finder (quiz)" : "Contact form";
 
@@ -337,56 +377,92 @@ export async function sendLeadEmail(
       text: notificationText,
     });
 
-    if (lead.email) {
-      const replyRows: Array<[string, string]> = [
-        ["Your name", lead.name],
-        ["Phone", lead.phone],
-        ["Email", lead.email],
-        ["Message", lead.message || "—"],
-      ];
-      const replyHtml = renderShell({
-        eyebrow: "Enquiry received",
-        title: "We received your enquiry",
-        intro: `Hello ${lead.name},\n\nThank you for reaching out to Archevix. We have received your message and a member of our team will respond shortly — usually within one business day. For urgent matters, call or WhatsApp us on ${COMPANY.phone}.`,
-        rows: replyRows,
-        note: "If you did not submit this enquiry, please ignore this email.",
-        preheader: `Thanks ${lead.name} — your enquiry is with our team.`,
-        cta: { label: "Chat on WhatsApp", href: COMPANY.whatsapp },
-      });
-      const replyText = [
-        `Hello ${lead.name},`,
-        "",
-        "Thank you for reaching out to Archevix. We have received your enquiry and will respond shortly — usually within one business day.",
-        "",
-        "Your details:",
-        `Name: ${lead.name}`,
-        `Phone: ${lead.phone}`,
-        `Email: ${lead.email}`,
-        `Message: ${lead.message || "—"}`,
-        "",
-        `Phone: ${COMPANY.phone}`,
-        `Email: ${COMPANY.email}`,
-        `WhatsApp: ${COMPANY.whatsapp}`,
-        "",
-        `— ${COMPANY.name}`,
-      ].join("\n");
+    return { ok: true, id: info.messageId };
+  } catch (error) {
+    console.error("Could not send lead notification", error);
+    return { ok: false, error: "email-send-failed" };
+  }
+}
 
-      try {
-        await transporter.sendMail({
-          from,
-          to: lead.email,
-          subject: "We received your enquiry — Archevix",
-          html: replyHtml,
-          text: replyText,
-        });
-      } catch (error) {
-        console.error("Could not send lead auto-reply", error);
-      }
-    }
+/** Sends the branded confirmation email to the client. */
+export async function sendLeadAutoReply(
+  lead: LeadEmailPayload,
+): Promise<EmailResult> {
+  if (!lead.email) return { ok: false, error: "no-recipient" };
+
+  const context = getMailContext();
+  if (!context) {
+    console.warn("Lead auto-reply skipped: SMTP_USER/SMTP_PASS not configured");
+    return { ok: false, error: "email-not-configured" };
+  }
+
+  const { transporter, from } = context;
+  const replyRows: Array<[string, string]> = [
+    ["Your name", lead.name],
+    ["Phone", lead.phone],
+    ["Email", lead.email],
+    ["Message", lead.message || "—"],
+  ];
+  const replyHtml = renderShell({
+    page: "light",
+    eyebrow: "Enquiry received",
+    title: "We received your enquiry",
+    intro: `Hello ${lead.name},\n\nThank you for reaching out to Archevix. We have received your message and a member of our team will respond shortly — usually within one business day. For urgent matters, call or WhatsApp us on ${COMPANY.phone}.`,
+    rows: replyRows,
+    note: "If you did not submit this enquiry, please ignore this email.",
+    preheader: `Thanks ${lead.name} — your enquiry is with our team.`,
+    cta: { label: "Chat on WhatsApp", href: COMPANY.whatsapp },
+  });
+  const replyText = [
+    `Hello ${lead.name},`,
+    "",
+    "Thank you for reaching out to Archevix. We have received your enquiry and will respond shortly — usually within one business day.",
+    "",
+    "Your details:",
+    `Name: ${lead.name}`,
+    `Phone: ${lead.phone}`,
+    `Email: ${lead.email}`,
+    `Message: ${lead.message || "—"}`,
+    "",
+    `Phone: ${COMPANY.phone}`,
+    `Email: ${COMPANY.email}`,
+    `WhatsApp: ${COMPANY.whatsapp}`,
+    "",
+    `— ${COMPANY.name}`,
+  ].join("\n");
+
+  try {
+    const info = await transporter.sendMail({
+      from,
+      to: lead.email,
+      subject: "We received your enquiry — Archevix",
+      html: replyHtml,
+      text: replyText,
+    });
 
     return { ok: true, id: info.messageId };
   } catch (error) {
-    console.error("Could not send lead email", error);
+    console.error("Could not send lead auto-reply", error);
     return { ok: false, error: "email-send-failed" };
   }
+}
+
+/** Sends both the internal notification and the client auto-reply. */
+export async function sendLeadEmail(lead: LeadEmailPayload): Promise<{
+  ok: boolean;
+  id?: string;
+  error?: string;
+  notification?: EmailResult;
+  autoReply?: EmailResult;
+}> {
+  const notification = await sendLeadNotification(lead);
+  const autoReply = lead.email ? await sendLeadAutoReply(lead) : undefined;
+
+  return {
+    ok: notification.ok,
+    id: notification.id,
+    error: notification.error,
+    notification,
+    autoReply,
+  };
 }
