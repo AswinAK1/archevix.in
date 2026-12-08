@@ -44,8 +44,8 @@ export function QuizHeader({
               className="inline-flex items-center gap-1.5 rounded-full border border-outline bg-primary/10 px-3 py-1.5 font-label text-label-md uppercase text-primary transition-colors duration-state-change hover:bg-primary/20"
             >
               <Icon name="translate" className="h-4 w-4" />
-              <span className="hidden sm:inline">Convert to English</span>
-              <span className="sm:hidden">English</span>
+              {/* <span className="hidden sm:inline">Convert to English</span>
+              <span className="sm:hidden">English</span> */}
             </button>
           ) : null}
           {children}
