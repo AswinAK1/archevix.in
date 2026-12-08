@@ -43,6 +43,18 @@
   button {
     font: inherit;
   }
+
+  a,
+  button {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    button:active:not(:disabled),
+    a[class*="rounded"]:active {
+      transform: scale(0.98);
+    }
+  }
 }
 
 @layer components {
@@ -52,6 +64,20 @@
 
   .glass-panel {
     @apply rounded-lg border border-outline-subtle bg-surface-card/80 backdrop-blur-sm;
+  }
+}
+
+/* Page transition: fade only, so fixed/sticky layout stays intact. */
+.page-enter {
+  animation: page-enter 240ms ease-out both;
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
   }
 }
 
