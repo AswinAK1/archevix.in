@@ -3,7 +3,7 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   outputFileTracingRoot: path.join(__dirname),
-  serverExternalPackages: ["msedge-tts", "mongodb"],
+  serverExternalPackages: ["msedge-tts", "mongodb", "nodemailer"],
   async redirects() {
     return [{ source: "/quiz", destination: "/quiz/welcome", permanent: false }];
   },
